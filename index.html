@@ -745,7 +745,7 @@ textarea{min-height:88px;line-height:1.6;}
   position:relative;
 }
 .np-hd::after{
-  content:'EVOLVED';position:absolute;top:16px;right:16px;
+  content:'Evolved ↗';position:absolute;top:16px;right:16px;
   font-size:7px;font-weight:700;letter-spacing:2px;color:var(--a);
   border:1px solid rgba(255,140,66,.2);padding:2px 8px;border-radius:3px;
   background:var(--a-d);
@@ -1065,6 +1065,72 @@ textarea{min-height:88px;line-height:1.6;}
   .kpi:active{transform:scale(.97);}
   .tag:active{background:var(--a-d);border-color:rgba(255,140,66,.3);color:var(--a);}
 }
+
+/* ══════════════════════════════════════════
+   ROLE MODAL
+══════════════════════════════════════════ */
+.role-panel{
+  width:100%;max-width:420px;
+  border-radius:22px;overflow:hidden;
+  position:relative;
+  background:var(--g-modal);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid var(--g-border2);
+  box-shadow:var(--g-inset),var(--sh3);
+  animation:mEnter .3s cubic-bezier(.34,1.56,.64,1) both;
+}
+.role-body{padding:20px 22px 24px;}
+.role-grid{display:flex;flex-direction:column;gap:10px;}
+.role-card{
+  display:flex;align-items:center;gap:14px;
+  width:100%;text-align:left;
+  border-radius:14px;padding:16px 18px;
+  cursor:pointer;transition:all .18s;
+  background:var(--g-surf);
+  border:1px solid var(--g-border);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  color:var(--t1);
+  -webkit-tap-highlight-color:transparent;
+}
+.role-card:hover,.role-card:focus{
+  background:var(--a-d);
+  border-color:rgba(255,140,66,.35);
+  box-shadow:0 0 18px rgba(255,140,66,.08);
+  outline:none;
+}
+.role-card:active{transform:scale(.98);}
+.role-icon{font-size:22px;flex-shrink:0;line-height:1;}
+.role-name{font-size:14px;font-weight:700;letter-spacing:-.2px;margin-bottom:2px;}
+.role-desc{font-size:11px;color:var(--t3);line-height:1.4;}
+
+/* User role badge in nav chip */
+.user-role-badge{
+  font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+  padding:2px 7px;border-radius:4px;
+  background:var(--a-d);color:var(--a);
+  border:1px solid rgba(255,140,66,.2);
+  white-space:nowrap;
+}
+
+/* Spinner for run button */
+@keyframes btnSpin{to{transform:rotate(360deg)}}
+.btn-spinner{
+  width:14px;height:14px;border-radius:50%;
+  border:2px solid rgba(0,0,0,.2);
+  border-top-color:#000;
+  animation:btnSpin .7s linear infinite;
+  display:inline-block;flex-shrink:0;
+}
+[data-theme="dark"] .btn-spinner{border:2px solid rgba(255,255,255,.2);border-top-color:#fff;}
+
+/* Tablet SWOT fix — full width at 768px */
+@media(max-width:768px){
+  .swot{grid-template-columns:1fr !important;}
+}
+@media(max-width:600px){
+  .role-panel{border-radius:18px;}
+  .user-role-badge{display:none;}
+}
 </style>
 </head>
 <body>
@@ -1089,14 +1155,10 @@ textarea{min-height:88px;line-height:1.6;}
       <button class="btn btn-accent btn-sm" onclick="openAuth('up')">Get started free</button>
     </div>
     <div id="navUser">
-      <div class="cred-pill" onclick="openCred()">
-        <div class="cred-dot" id="cDot"></div>
-        <span class="cred-num" id="cNum">—</span>
-        <span class="cred-lbl">credits</span>
-      </div>
       <div class="user-chip">
         <div class="user-av" id="uAv">?</div>
         <span class="user-name" id="uName">—</span>
+        <span class="user-role-badge" id="uRoleBadge"></span>
       </div>
       <button class="btn btn-ghost btn-sm" onclick="signOut()">Out</button>
     </div>
@@ -1106,14 +1168,14 @@ textarea{min-height:88px;line-height:1.6;}
 <!-- ════ LANDING VIEW ════ -->
 <div class="view on" id="vLand">
   <div class="land">
-    <div class="land-chip"><div class="land-chip-dot"></div>Strategic Product Intelligence · Free to start</div>
-    <h1 class="land-h1">Your product,<br><span class="dim">ruthlessly</span> <span class="gold">analysed.</span></h1>
+    <div class="land-chip"><div class="land-chip-dot"></div>Strategic Intelligence for Consultants &amp; Businesses · Free</div>
+    <h1 class="land-h1">Your product,<br><span class="dim">ruthlessly</span> <span class="gold">analyzed.</span></h1>
     <p class="land-sub">Drop your product details. Get a full strategic report — SWOT, competitor benchmark, risk register, roadmap, and an evolved product concept. In 30 seconds.</p>
     <div class="land-actions">
-      <button class="btn btn-accent btn-xl" onclick="openAuth('up')">◆ Start free — 3 analyses included</button>
+      <button class="btn btn-accent btn-xl" onclick="openAuth('up')">◆ Start free — sign in to analyze</button>
       <button class="btn btn-glass btn-lg" onclick="openAuth('in')">Sign in</button>
     </div>
-    <div class="land-note">No card required · ~30 seconds · Cancel anytime</div>
+    <div class="land-note">No card required · Sign in to unlock all analyses · Free</div>
     <!-- Mockup -->
     <div class="land-mockup">
       <div class="mock-panel">
@@ -1174,11 +1236,9 @@ textarea{min-height:88px;line-height:1.6;}
       </div>
       <div class="sb-bottom">
         <div class="cred-widget">
-          <div class="cw-top"><span class="cw-lbl">Credits</span><span class="cw-val" id="cwVal">—</span></div>
-          <div class="cw-bar"><div class="cw-fill" id="cwFill" style="width:100%"></div></div>
-          <div class="cw-sub" id="cwSub">Loading…</div>
+          <div class="cw-top"><span class="cw-lbl">Plan</span><span class="cw-val" style="font-size:14px;color:var(--green)">Free ✓</span></div>
+          <div class="cw-sub">Unlimited analyses · No card needed</div>
         </div>
-        <button class="btn btn-accent btn-full" onclick="openCred()">Purchase Credits</button>
       </div>
     </div>
 
@@ -1191,8 +1251,8 @@ textarea{min-height:88px;line-height:1.6;}
           <button class="ob-x" onclick="dismissOB()">✕</button>
           <div class="ob-inner">
             <div class="ob-tag">Welcome to Apex ✦</div>
-            <div class="ob-title">3 free analyses ready to use</div>
-            <div class="ob-sub">Fill in your product details. More context = sharper analysis. Each analysis runs all 8 strategic sections in ~30 seconds.</div>
+            <div class="ob-title">Unlimited analyses — completely free</div>
+            <div class="ob-sub">Fill in your product or business details. More context = sharper analysis. Each analysis runs all 8 strategic sections in ~30 seconds.</div>
             <div class="ob-steps">
               <div class="ob-step"><div class="ob-n">1</div>Describe your product</div>
               <div class="ob-step"><div class="ob-n">2</div>Set competitive context</div>
@@ -1203,23 +1263,19 @@ textarea{min-height:88px;line-height:1.6;}
 
         <div class="form-hd">
           <div class="eyebrow">Strategic Analysis</div>
-          <h1 class="form-title">Your product,<br><span class="dim">ruthlessly</span> <span class="gold">analysed.</span></h1>
+          <h1 class="form-title">Your product,<br><span class="dim">ruthlessly</span> <span class="gold">analyzed.</span></h1>
           <p class="form-sub">Fill in what you know. Apex does the strategic thinking.</p>
         </div>
 
-        <div class="pw" id="pwBanner">
-          <div class="pw-icon">⚡</div>
-          <div class="pw-t"><h3>No credits remaining</h3><p>Purchase a pack to keep running analyses.</p></div>
-          <button class="btn btn-accent btn-sm" style="margin-left:auto;flex-shrink:0" onclick="openCred()">Get Credits</button>
-        </div>
+
 
         <div class="f-sec">
           <div class="f-hd"><div style="display:flex;align-items:baseline;gap:8px"><span class="f-n">01</span><span class="f-title">Product Context</span></div><span class="f-req">Required</span></div>
-          <div class="field"><label class="fl">Product Name</label><input type="text" id="pName" placeholder="e.g. TaskFlow, Invoicely, ShipHero…" /></div>
-          <div class="field"><label class="fl">Core Value Proposition & Features</label><textarea id="pDesc" placeholder="What it does, who it serves, how it works, what makes it different. More detail = sharper output…"></textarea><div class="fh">Include pricing model, delivery method, tech stack if known.</div></div>
+          <div class="field"><label class="fl" for="pName">Product Name</label><input type="text" id="pName" aria-label="Product name" aria-required="true" placeholder="e.g. TaskFlow, Invoicely, ShipHero…" /></div>
+          <div class="field"><label class="fl" for="pDesc">Core Value Proposition &amp; Features</label><textarea id="pDesc" aria-label="Product description" aria-required="true" placeholder="What it does, who it serves, how it works, what makes it different. More detail = sharper output…"></textarea><div class="fh">Include pricing model, delivery method, tech stack if known.</div></div>
           <div class="f-row">
-            <div class="field"><label class="fl">Industry Vertical</label><input type="text" id="pIndustry" placeholder="e.g. B2B SaaS · Fintech" /></div>
-            <div class="field"><label class="fl">Target Segment</label><input type="text" id="pAudience" placeholder="e.g. SMB CFOs · Solo devs" /></div>
+            <div class="field"><label class="fl" for="pIndustry">Industry Vertical</label><input type="text" id="pIndustry" aria-label="Industry vertical" placeholder="e.g. B2B SaaS · Fintech" /></div>
+            <div class="field"><label class="fl" for="pAudience">Target Segment</label><input type="text" id="pAudience" aria-label="Target segment" placeholder="e.g. SMB CFOs · Solo devs" /></div>
           </div>
           <div class="field"><label class="fl">Stage</label>
             <div class="tags" id="stageTags">
@@ -1262,8 +1318,10 @@ textarea{min-height:88px;line-height:1.6;}
         </div>
 
         <div class="action-bar">
-          <button class="btn btn-accent btn-lg" id="runBtn" onclick="runAnalysis()">◆ Run Analysis</button>
-          <span class="run-note" id="runNote">Uses 1 credit · ~30 seconds</span>
+          <button class="btn btn-accent btn-lg" id="runBtn" onclick="runAnalysis()" aria-label="Run strategic analysis">
+            <span id="runBtnIcon">◆</span> <span id="runBtnText">Run Analysis</span>
+          </button>
+          <span class="run-note" id="runNote">Free · ~30 seconds</span>
         </div>
       </div>
 
@@ -1344,9 +1402,9 @@ textarea{min-height:88px;line-height:1.6;}
 
   <!-- Mobile nav -->
   <div class="mob-nav">
-    <div class="mn on" id="mn1" onclick="showPanel('form')"><div class="mn-icon">◈</div><span>Analyse</span></div>
+    <div class="mn on" id="mn1" onclick="showPanel('form')"><div class="mn-icon">◈</div><span>Analyze</span></div>
     <div class="mn" id="mn2" onclick="showPanel('ref')"><div class="mn-icon">⬡</div><span>Refer</span></div>
-    <div class="mn" id="mn3" onclick="openCred()"><div class="mn-icon">◆</div><span id="mnCred">Credits</span></div>
+    <div class="mn" id="mn3" onclick="showPanel('results')"><div class="mn-icon">◷</div><span>Reports</span></div>
     <div class="mn" id="mn4" onclick="signOut()"><div class="mn-icon">◎</div><span>Sign out</span></div>
   </div>
 </div>
@@ -1365,8 +1423,8 @@ textarea{min-height:88px;line-height:1.6;}
         <div class="ap-tab on" id="apIn" onclick="switchAuthTab('in')">Sign In</div>
         <div class="ap-tab" id="apUp" onclick="switchAuthTab('up')">Create Account</div>
       </div>
-      <div class="ap-field"><label class="ap-lbl">Email</label><input type="email" id="apEmail" placeholder="you@example.com" onkeydown="if(event.key==='Enter')doAuth()"/></div>
-      <div class="ap-field"><label class="ap-lbl">Password</label><input type="password" id="apPass" placeholder="Min. 8 characters" onkeydown="if(event.key==='Enter')doAuth()"/></div>
+      <div class="ap-field"><label class="ap-lbl" for="apEmail">Email</label><input type="email" id="apEmail" aria-label="Email address" placeholder="you@example.com" autocomplete="email" onkeydown="if(event.key==='Enter')doAuth()"/></div>
+      <div class="ap-field"><label class="ap-lbl" for="apPass">Password</label><input type="password" id="apPass" aria-label="Password" placeholder="Min. 8 characters" autocomplete="current-password" onkeydown="if(event.key==='Enter')doAuth()"/></div>
       <div class="ap-err" id="apErr"></div>
       <button class="btn btn-accent btn-full" id="apBtn" style="margin-top:8px" onclick="doAuth()">Sign In</button>
       <div class="ap-note" id="apNote">New accounts get <strong>3 free analyses</strong> — no card needed.</div>
@@ -1374,8 +1432,8 @@ textarea{min-height:88px;line-height:1.6;}
   </div>
 </div>
 
-<!-- ════ CREDITS MODAL ════ -->
-<div class="modal-bg" id="credBg" onclick="closeBg('credBg')">
+<!-- ════ CREDITS MODAL (reserved for future paid tier) ════ -->
+<div class="modal-bg" id="credBg" style="display:none!important">
   <div class="cred-panel">
     <button class="m-close" onclick="closeModal('credBg')">✕</button>
     <div class="cp-hd">
@@ -1392,6 +1450,36 @@ textarea{min-height:88px;line-height:1.6;}
       <div class="cp-note"><span>🎁</span><span><strong>Free tier:</strong> New accounts get 3 analyses — no card required.</span></div>
       <button class="btn btn-accent btn-full" id="buyBtn" onclick="doPurchase()">Pay ₹699 via Razorpay</button>
       <button class="btn btn-ghost btn-full" style="margin-top:7px;border:1px solid var(--g-border)" onclick="closeModal('credBg')">Maybe later</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ ROLE MODAL ════ -->
+<div class="modal-bg" id="roleBg">
+  <div class="role-panel">
+    <div class="ap-hd">
+      <div class="ap-logo"><div class="ap-logo-icon">◆</div>Apex.</div>
+      <div class="ap-title">Welcome! Quick question.</div>
+      <div class="ap-sub">Helps us tailor your experience — takes 2 seconds.</div>
+    </div>
+    <div class="role-body">
+      <div class="role-grid">
+        <button class="role-card" onclick="selectRole('consultant')" aria-label="I am a consultant">
+          <div class="role-icon">🧠</div>
+          <div class="role-name">Consultant</div>
+          <div class="role-desc">I run analyses for clients and need to work fast</div>
+        </button>
+        <button class="role-card" onclick="selectRole('business_owner')" aria-label="I am a business owner">
+          <div class="role-icon">🏢</div>
+          <div class="role-name">Business Owner</div>
+          <div class="role-desc">I want to understand and grow my own business</div>
+        </button>
+        <button class="role-card" onclick="selectRole('other')" aria-label="Other role">
+          <div class="role-icon">✦</div>
+          <div class="role-name">Other</div>
+          <div class="role-desc">Student, researcher, investor, or just curious</div>
+        </button>
+      </div>
     </div>
   </div>
 </div>
@@ -1432,256 +1520,322 @@ tBtn.addEventListener('click', () => {
 });
 
 // ══ CONFIG ══
-const SB_URL   = 'YOUR_SUPABASE_URL';
-const SB_ANON  = 'YOUR_SUPABASE_ANON_KEY';
-const RZP_KEY  = 'YOUR_RAZORPAY_KEY_ID';
-const EDGE     = SB_URL + '/functions/v1/pm-ai-proxy';
-
-if(SB_URL.includes('YOUR_')) {
-  const w = document.createElement('div');
-  w.style.cssText='position:fixed;bottom:0;left:0;right:0;background:#ff8c42;color:#000;font-size:12px;font-weight:700;padding:10px 20px;text-align:center;z-index:9999;font-family:sans-serif';
-  w.textContent='⚠ Replace YOUR_SUPABASE_URL, YOUR_SUPABASE_ANON_KEY, YOUR_RAZORPAY_KEY_ID before deploying';
-  document.body.appendChild(w);
-}
+const SB_URL  = 'supabase url';
+const SB_ANON = 'anon key';
+const EDGE    = SB_URL + 'edge key';
 
 const {createClient} = supabase;
 const sb = createClient(SB_URL, SB_ANON);
-let user=null, token=null, selC=15, selP=699, reports=[];
+let user = null, token = null, reports = [];
+
+// ══ ROLE SYSTEM ══
+const ROLE_LABELS = { consultant:'Consultant', business_owner:'Biz Owner', other:'Other' };
+
+function getUserRole() {
+  if (!user) return null;
+  return localStorage.getItem('apex-role-' + user.id) || null;
+}
+function setUserRole(role) {
+  if (!user) return;
+  localStorage.setItem('apex-role-' + user.id, role);
+}
+function updateRoleBadge() {
+  const role = getUserRole();
+  const badge = document.getElementById('uRoleBadge');
+  if (badge) badge.textContent = role ? ROLE_LABELS[role] || '' : '';
+}
+function selectRole(role) {
+  setUserRole(role);
+  updateRoleBadge();
+  document.getElementById('roleBg').classList.remove('on');
+  // Personalise onboard message for role
+  const ob = document.getElementById('onboard');
+  if (ob && ob.style.display !== 'none') {
+    const t = ob.querySelector('.ob-title');
+    if (t) {
+      if (role === 'consultant') t.textContent = 'Built for consultants — work faster';
+      else if (role === 'business_owner') t.textContent = 'Your business, deeply analyzed';
+      else t.textContent = 'Welcome — start your first analysis';
+    }
+  }
+  toast('Welcome to Apex ✓', 'ok');
+}
+function maybeShowRoleModal() {
+  if (!user) return;
+  const role = getUserRole();
+  if (!role) {
+    setTimeout(() => document.getElementById('roleBg').classList.add('on'), 400);
+  }
+}
 
 // ══ INIT ══
-async function init(){
-  const {data:{session}} = await sb.auth.getSession();
-  if(session) await onIn(session); else onOut();
+async function init() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (session) await onIn(session); else onOut();
   checkRef();
 }
 
-function onOut(){
-  user=null;token=null;
-  document.getElementById('navGuest').style.display='flex';
+function onOut() {
+  user = null; token = null;
+  document.getElementById('navGuest').style.display = 'flex';
   document.getElementById('navUser').classList.remove('on');
   showView('vLand');
 }
 
-async function onIn(s){
-  user=s.user;token=s.access_token;
-  document.getElementById('navGuest').style.display='none';
+async function onIn(s) {
+  user = s.user; token = s.access_token;
+  document.getElementById('navGuest').style.display = 'none';
   document.getElementById('navUser').classList.add('on');
-  document.getElementById('uAv').textContent=user.email[0].toUpperCase();
-  document.getElementById('uName').textContent=user.email.split('@')[0];
+  document.getElementById('uAv').textContent = user.email[0].toUpperCase();
+  document.getElementById('uName').textContent = user.email.split('@')[0];
+  updateRoleBadge();
   closeModal('authBg');
   showView('vApp');
-  const seen=localStorage.getItem('apex-ob-'+user.id);
-  if(!seen) document.getElementById('onboard').style.display='block';
-  document.getElementById('refInput').value=getRefLink();
+  const seen = localStorage.getItem('apex-ob-' + user.id);
+  if (!seen) document.getElementById('onboard').style.display = 'block';
+  document.getElementById('refInput').value = getRefLink();
   loadRefStats();
-  await loadCreds();
   loadReports();
 }
 
-async function signOut(){
+async function signOut() {
   await sb.auth.signOut();
   onOut();
-  toast('Signed out','');
+  toast('Signed out', '');
 }
 
-function dismissOB(){
-  document.getElementById('onboard').style.display='none';
-  if(user) localStorage.setItem('apex-ob-'+user.id,'1');
+function dismissOB() {
+  document.getElementById('onboard').style.display = 'none';
+  if (user) localStorage.setItem('apex-ob-' + user.id, '1');
 }
 
 // ══ VIEWS ══
-function showView(id){
-  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('on'));
   document.getElementById(id).classList.add('on');
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-function goHome(){ user ? showView('vApp') : showView('vLand'); }
+function goHome() { user ? showView('vApp') : showView('vLand'); }
 
 // ══ PANELS ══
-function showPanel(id){
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
-  const map={form:'pForm',results:'pResults',ref:'pRef'};
-  document.getElementById(map[id]||id).classList.add('on');
-  document.getElementById('appMain').scrollTo({top:0,behavior:'smooth'});
-  // Sidebar
-  document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('on'));
-  if(id==='form')document.getElementById('sbAnalyse').classList.add('on');
-  // Mobile nav
-  document.querySelectorAll('.mn').forEach(m=>m.classList.remove('on'));
-  if(id==='form')document.getElementById('mn1').classList.add('on');
-  if(id==='ref')document.getElementById('mn2').classList.add('on');
+function showPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  const map = { form: 'pForm', results: 'pResults', ref: 'pRef' };
+  const el = document.getElementById(map[id] || id);
+  if (el) el.classList.add('on');
+  document.getElementById('appMain').scrollTo({ top: 0, behavior: 'smooth' });
+  document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('on'));
+  if (id === 'form') document.getElementById('sbAnalyse').classList.add('on');
+  document.querySelectorAll('.mn').forEach(m => m.classList.remove('on'));
+  if (id === 'form') document.getElementById('mn1').classList.add('on');
+  if (id === 'ref') document.getElementById('mn2').classList.add('on');
 }
 
-function toggleTag(el){el.classList.toggle('on');}
-function getTags(id){return[...document.querySelectorAll('#'+id+' .tag.on')].map(t=>t.textContent.trim()).join(', ')||'Not specified';}
+function toggleTag(el) { el.classList.toggle('on'); }
+function getTags(id) { return [...document.querySelectorAll('#' + id + ' .tag.on')].map(t => t.textContent.trim()).join(', ') || 'Not specified'; }
 
 // ══ AUTH ══
-function openAuth(tab='in'){
+function openAuth(tab = 'in') {
   switchAuthTab(tab);
   document.getElementById('authBg').classList.add('on');
-  setTimeout(()=>document.getElementById('apEmail').focus(),200);
+  setTimeout(() => document.getElementById('apEmail').focus(), 200);
 }
-function closeModal(id){document.getElementById(id).classList.remove('on');}
-function closeBg(id){return;}// handled by btn-only
-function switchAuthTab(t){
-  const isIn=t==='in';
-  document.getElementById('apIn').classList.toggle('on',isIn);
-  document.getElementById('apUp').classList.toggle('on',!isIn);
-  document.getElementById('apTitle').textContent=isIn?'Welcome back':'Create your account';
-  document.getElementById('apSub').textContent=isIn?'Sign in to access your analyses.':'Start with 3 free analyses. No card needed.';
-  document.getElementById('apBtn').textContent=isIn?'Sign In':'Create Account';
-  document.getElementById('apNote').innerHTML=isIn?'':'New accounts get <strong>3 free analyses</strong> — no card required.';
+function closeModal(id) { document.getElementById(id).classList.remove('on'); }
+function switchAuthTab(t) {
+  const isIn = t === 'in';
+  document.getElementById('apIn').classList.toggle('on', isIn);
+  document.getElementById('apUp').classList.toggle('on', !isIn);
+  document.getElementById('apTitle').textContent = isIn ? 'Welcome back' : 'Create your account';
+  document.getElementById('apSub').textContent = isIn ? 'Sign in to access your analyses.' : 'Sign up free — unlimited analyses, no card needed.';
+  document.getElementById('apBtn').textContent = isIn ? 'Sign In' : 'Create Account';
+  document.getElementById('apNote').innerHTML = isIn ? '' : 'Free account · Unlimited analyses · No card required.';
   document.getElementById('apErr').classList.remove('on');
 }
-async function doAuth(){
-  const email=document.getElementById('apEmail').value.trim();
-  const pass=document.getElementById('apPass').value.trim();
-  const isIn=document.getElementById('apIn').classList.contains('on');
-  const btn=document.getElementById('apBtn');
-  const err=document.getElementById('apErr');
-  if(!email||!pass){showErr('Please fill in both fields.');return;}
-  btn.disabled=true;btn.textContent=isIn?'Signing in…':'Creating account…';
-  err.classList.remove('on');
-  const res=isIn
-    ?await sb.auth.signInWithPassword({email,password:pass})
-    :await sb.auth.signUp({email,password:pass});
-  if(res.error){showErr(res.error.message);btn.disabled=false;btn.textContent=isIn?'Sign In':'Create Account';return;}
-  if(!isIn&&res.data.user&&!res.data.session){showErr('Check your email to confirm, then sign in.');btn.disabled=false;btn.textContent='Create Account';return;}
-  btn.disabled=false;btn.textContent=isIn?'Sign In':'Create Account';
-  await onIn(res.data.session);
-  if(!isIn)handleRef();
-  toast(isIn?'Welcome back ✓':'Account created — 3 free analyses ready ✓','ok');
-}
-function showErr(m){const e=document.getElementById('apErr');e.textContent=m;e.classList.add('on');}
 
-// ══ CREDITS ══
-async function loadCreds(){
-  try{
-    const r=await fetch(EDGE+'?action=credits',{headers:{'Authorization':'Bearer '+token}});
-    const d=await r.json();setCredUI(d.credits??0);
-  }catch{setCredUI(0);}
+// Email regex validation
+function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
-function setCredUI(c){
-  document.getElementById('cNum').textContent=c;
-  document.getElementById('cwVal').textContent=c;
-  const dot=document.getElementById('cDot');
-  dot.className='cred-dot'+(c===0?' empty':c<=1?' low':'');
-  const pct=Math.min(100,(c/3)*100);
-  document.getElementById('cwFill').style.width=Math.max(0,pct)+'%';
-  document.getElementById('cwSub').textContent=c+' credit'+(c!==1?'s':'')+' remaining';
-  document.getElementById('mnCred').textContent=c+' Cr';
-  document.getElementById('runNote').textContent=c>0?`${c} credit${c!==1?'s':''} remaining`:'No credits — purchase to continue';
-  const b=document.getElementById('pwBanner');c<=0?b.classList.add('on'):b.classList.remove('on');
+
+async function doAuth() {
+  const email = document.getElementById('apEmail').value.trim();
+  const pass  = document.getElementById('apPass').value.trim();
+  const isIn  = document.getElementById('apIn').classList.contains('on');
+  const btn   = document.getElementById('apBtn');
+  const err   = document.getElementById('apErr');
+
+  // Client-side validation
+  if (!email || !pass) { showErr('Please fill in both fields.'); return; }
+  if (!isValidEmail(email)) { showErr('Please enter a valid email address.'); return; }
+  if (pass.length < 8) { showErr('Password must be at least 8 characters.'); return; }
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="btn-spinner"></span> ' + (isIn ? 'Signing in…' : 'Creating account…');
+  err.classList.remove('on');
+
+  const res = isIn
+    ? await sb.auth.signInWithPassword({ email, password: pass })
+    : await sb.auth.signUp({ email, password: pass });
+
+  if (res.error) {
+    showErr(res.error.message);
+    btn.disabled = false;
+    btn.textContent = isIn ? 'Sign In' : 'Create Account';
+    return;
+  }
+  if (!isIn && res.data.user && !res.data.session) {
+    showErr('Check your email to confirm your account, then sign in.');
+    btn.disabled = false;
+    btn.textContent = 'Create Account';
+    return;
+  }
+  btn.disabled = false;
+  btn.textContent = isIn ? 'Sign In' : 'Create Account';
+  await onIn(res.data.session);
+  if (!isIn) handleRef();
+  // Show role modal after first sign-up / if no role set
+  maybeShowRoleModal();
+  if (isIn) toast('Welcome back ✓', 'ok');
 }
-function openCred(){if(!user){openAuth('up');return;}document.getElementById('credBg').classList.add('on');}
-function selPlan(c,p,el){selC=c;selP=p;document.querySelectorAll('.plan').forEach(x=>x.classList.remove('on'));el.classList.add('on');document.getElementById('buyBtn').textContent=`Pay ₹${p} via Razorpay`;}
-async function doPurchase(){
-  const btn=document.getElementById('buyBtn');btn.disabled=true;btn.textContent='Creating order…';
-  try{
-    const r=await fetch(EDGE+'?action=create-order',{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({credits:selC,amount_paise:selP*100})});
-    const {order_id,amount}=await r.json();
-    new Razorpay({key:RZP_KEY,amount,currency:'INR',name:'Apex',description:`${selC} Analysis Credits`,order_id,theme:{color:'#d4a843'},
-      handler:async function(res){
-        const v=await fetch(EDGE+'?action=verify-payment',{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({razorpay_order_id:res.razorpay_order_id,razorpay_payment_id:res.razorpay_payment_id,razorpay_signature:res.razorpay_signature})});
-        const vd=await v.json();
-        if(vd.success){closeModal('credBg');await loadCreds();toast(`✓ ${selC} credits added!`,'ok');}
-        else toast('Payment verification failed.','err');
-      },
-      modal:{ondismiss:()=>{btn.disabled=false;btn.textContent=`Pay ₹${selP} via Razorpay`;}}
-    }).open();
-  }catch{toast('Could not create order.','err');btn.disabled=false;btn.textContent=`Pay ₹${selP} via Razorpay`;}
-}
+function showErr(m) { const e = document.getElementById('apErr'); e.textContent = m; e.classList.add('on'); }
 
 // ══ SAVED REPORTS ══
-function loadReports(){
-  const k='apex-r-'+(user?.id||'');
-  try{reports=JSON.parse(localStorage.getItem(k)||'[]');}catch{reports=[];}
+function loadReports() {
+  const k = 'apex-r-' + (user?.id || '');
+  try { reports = JSON.parse(localStorage.getItem(k) || '[]'); } catch { reports = []; }
   renderSidebar();
 }
-function saveReport(name,data){
-  const k='apex-r-'+(user?.id||'');
-  reports.unshift({id:Date.now(),name,date:new Date().toLocaleDateString('en-IN'),data});
-  if(reports.length>20)reports=reports.slice(0,20);
-  localStorage.setItem(k,JSON.stringify(reports));renderSidebar();
+function saveReport(name, data) {
+  const k = 'apex-r-' + (user?.id || '');
+  reports.unshift({ id: Date.now(), name, date: new Date().toLocaleDateString('en-IN'), data });
+  if (reports.length > 20) reports = reports.slice(0, 20);
+  localStorage.setItem(k, JSON.stringify(reports));
+  renderSidebar();
 }
-function renderSidebar(){
-  const el=document.getElementById('sbReports');
-  if(!reports.length){el.innerHTML='<div class="sb-empty">No reports yet</div>';return;}
-  el.innerHTML=reports.map((r,i)=>`<div class="sb-report" onclick="loadReport(${i})"><div class="sb-report-name">${r.name}</div><div class="sb-report-date">${r.date}</div></div>`).join('');
+function renderSidebar() {
+  const el = document.getElementById('sbReports');
+  if (!reports.length) { el.innerHTML = '<div class="sb-empty">No reports yet</div>'; return; }
+  el.innerHTML = reports.map((r, i) =>
+    `<div class="sb-report" onclick="loadReport(${i})" role="button" tabindex="0" aria-label="Load report for ${r.name}">
+      <div class="sb-report-name">${r.name}</div>
+      <div class="sb-report-date">${r.date}</div>
+    </div>`
+  ).join('');
 }
-function loadReport(i){if(reports[i])render(reports[i].data,reports[i].name);}
+function loadReport(i) { if (reports[i]) render(reports[i].data, reports[i].name); }
 
 // ══ REFERRAL ══
-function getRefLink(){
-  if(!user)return'';
-  return window.location.origin+window.location.pathname+'?ref='+btoa(user.id).replace(/=/g,'');
+function getRefLink() {
+  if (!user) return '';
+  return window.location.origin + window.location.pathname + '?ref=' + btoa(user.id).replace(/=/g, '');
 }
-function copyRef(){navigator.clipboard?.writeText(getRefLink());toast('Referral link copied!','ok');}
-function loadRefStats(){
-  const k='apex-refs-'+(user?.id||'');
-  const s=JSON.parse(localStorage.getItem(k)||'{"count":0,"credits":0}');
-  document.getElementById('refCount').textContent=s.count;
-  document.getElementById('refCredits').textContent=s.credits;
+function copyRef() { navigator.clipboard?.writeText(getRefLink()); toast('Referral link copied!', 'ok'); }
+function loadRefStats() {
+  const k = 'apex-refs-' + (user?.id || '');
+  const s = JSON.parse(localStorage.getItem(k) || '{"count":0,"credits":0}');
+  document.getElementById('refCount').textContent = s.count;
+  document.getElementById('refCredits').textContent = s.credits;
 }
-function checkRef(){const p=new URLSearchParams(window.location.search);const r=p.get('ref');if(r)localStorage.setItem('apex-referrer',r);}
-function handleRef(){
-  const rc=localStorage.getItem('apex-referrer');
-  if(!rc||!user)return;
-  try{
-    const rid=atob(rc);if(rid===user.id)return;
-    const k='apex-refs-'+rid;
-    const s=JSON.parse(localStorage.getItem(k)||'{"count":0,"credits":0}');
-    s.count++;s.credits++;localStorage.setItem(k,JSON.stringify(s));
+function checkRef() { const p = new URLSearchParams(window.location.search); const r = p.get('ref'); if (r) localStorage.setItem('apex-referrer', r); }
+function handleRef() {
+  const rc = localStorage.getItem('apex-referrer');
+  if (!rc || !user) return;
+  try {
+    const rid = atob(rc); if (rid === user.id) return;
+    const k = 'apex-refs-' + rid;
+    const s = JSON.parse(localStorage.getItem(k) || '{"count":0,"credits":0}');
+    s.count++; s.credits++; localStorage.setItem(k, JSON.stringify(s));
     localStorage.removeItem('apex-referrer');
-  }catch{}
+  } catch {}
 }
-function shareReport(){
-  navigator.share?navigator.share({title:'Apex Report — '+document.getElementById('rName').textContent,url:window.location.href}):(navigator.clipboard?.writeText(window.location.href),toast('Link copied','ok'));
+function shareReport() {
+  navigator.share
+    ? navigator.share({ title: 'Apex Report — ' + document.getElementById('rName').textContent, url: window.location.href })
+    : (navigator.clipboard?.writeText(window.location.href), toast('Link copied', 'ok'));
 }
 
 // ══ ANALYSIS ══
-async function runAnalysis(){
-  if(!user){openAuth('up');return;}
-  const c=parseInt(document.getElementById('cNum').textContent)||0;
-  if(c<=0){openCred();return;}
-  const pName=document.getElementById('pName').value.trim();
-  const pDesc=document.getElementById('pDesc').value.trim();
-  if(!pName||!pDesc){
-    const el=document.getElementById('pName');
-    el.style.borderColor='rgba(255,59,48,.5)';el.focus();
-    setTimeout(()=>el.style.borderColor='',2500);
-    toast('Please fill in product name and description','err');return;
+async function runAnalysis() {
+  if (!user) { openAuth('up'); return; }
+
+  const pName = document.getElementById('pName').value.trim();
+  const pDesc  = document.getElementById('pDesc').value.trim();
+
+  // Client-side validation with visual feedback
+  if (!pName) {
+    const el = document.getElementById('pName');
+    el.style.borderColor = 'rgba(255,59,48,.6)';
+    el.focus();
+    setTimeout(() => el.style.borderColor = '', 2500);
+    toast('Product name is required', 'err');
+    return;
   }
-  const p={pName,pDesc,
-    pains:document.getElementById('pPains').value.trim()||'Not specified',
-    industry:document.getElementById('pIndustry').value.trim()||'Not specified',
-    audience:document.getElementById('pAudience').value.trim()||'Not specified',
-    competitors:document.getElementById('pCompetitors').value.trim()||'Not specified',
-    revenue:document.getElementById('pRevenue').value.trim()||'Not specified',
-    team:document.getElementById('pTeam').value.trim()||'Not specified',
-    stage:getTags('stageTags'),focus:getTags('focusTags'),
-    ambition:document.getElementById('pAmbition').value.trim()||'Not specified',
+  if (!pDesc || pDesc.length < 20) {
+    const el = document.getElementById('pDesc');
+    el.style.borderColor = 'rgba(255,59,48,.6)';
+    el.focus();
+    setTimeout(() => el.style.borderColor = '', 2500);
+    toast('Please add a product description (min. 20 characters)', 'err');
+    return;
+  }
+
+  const p = {
+    pName, pDesc,
+    pains:       document.getElementById('pPains').value.trim()       || 'Not specified',
+    industry:    document.getElementById('pIndustry').value.trim()     || 'Not specified',
+    audience:    document.getElementById('pAudience').value.trim()     || 'Not specified',
+    competitors: document.getElementById('pCompetitors').value.trim()  || 'Not specified',
+    revenue:     document.getElementById('pRevenue').value.trim()      || 'Not specified',
+    team:        document.getElementById('pTeam').value.trim()         || 'Not specified',
+    stage:       getTags('stageTags'),
+    focus:       getTags('focusTags'),
+    ambition:    document.getElementById('pAmbition').value.trim()     || 'Not specified',
+    role:        getUserRole() || 'not specified',
   };
+
+  // Button spinner
+  const runBtn = document.getElementById('runBtn');
+  const runBtnText = document.getElementById('runBtnText');
+  runBtn.disabled = true;
+  document.getElementById('runBtnIcon').outerHTML = '<span id="runBtnIcon" class="btn-spinner"></span>';
+  runBtnText.textContent = 'Analyzing…';
+
   showLoad();
-  try{
-    const r=await fetch(EDGE+'?action=analyse',{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({product_name:pName,messages:[{role:'user',content:buildPrompt(p)}]})});
-    if(r.status===402){hideLoad();openCred();return;}
-    if(!r.ok)throw new Error(r.status);
-    const data=await r.json();
-    const raw=data.content.map(x=>x.text||'').join('');
-    const parsed=JSON.parse(raw.replace(/```json|```/g,'').trim());
+  try {
+    const r = await fetch(EDGE + '?action=analyse', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ product_name: pName, messages: [{ role: 'user', content: buildPrompt(p) }] })
+    });
+    if (!r.ok) throw new Error(r.status);
+    const data = await r.json();
+    const raw = data.content.map(x => x.text || '').join('');
+    const parsed = JSON.parse(raw.replace(/```json|```/g, '').trim());
     hideLoad();
-    await loadCreds();
-    const rem=parseInt(document.getElementById('cNum').textContent)||0;
-    if(rem===1)toast('⚠ 1 credit left','warn');
-    else if(rem===0)toast('Last credit used','warn');
-    saveReport(pName,parsed);
-    render(parsed,pName);
-  }catch(e){hideLoad();toast('Analysis failed — please try again','err');console.error(e);}
+    saveReport(pName, parsed);
+    render(parsed, pName);
+    toast('Analysis complete ✓', 'ok');
+  } catch(e) {
+    hideLoad();
+    toast('Analysis failed — please try again', 'err');
+    console.error(e);
+  } finally {
+    // Restore button
+    runBtn.disabled = false;
+    const iconEl = document.getElementById('runBtnIcon');
+    if (iconEl) iconEl.outerHTML = '<span id="runBtnIcon">◆</span>';
+    runBtnText.textContent = 'Run Analysis';
+  }
 }
 
-function buildPrompt(p){
-return`You are a sharp, commercially rigorous product strategist. Direct, specific, no filler.
+function buildPrompt(p) {
+  const roleContext = p.role === 'consultant'
+    ? 'The user is a consultant preparing this analysis for a client. Emphasise actionability and presentation-ready insights.'
+    : p.role === 'business_owner'
+    ? 'The user is the business owner. Be direct, practical, and speak to someone who will personally execute these recommendations.'
+    : '';
+
+return `You are a sharp, commercially rigorous product strategist. Direct, specific, no filler.${roleContext ? '\n\nCONTEXT: ' + roleContext : ''}
 
 PRODUCT BRIEF:
 Name: ${p.pName}
@@ -1765,89 +1919,96 @@ function rl(s){return{high:'rl-h',medium:'rl-m',low:'rl-l'}[s]||'rl-l';}
 function si(s){return s==='✓'?'<span class="c-y">✓</span>':s==='✗'?'<span class="c-n">✗</span>':'<span class="c-p">~</span>';}
 function trend(v){return v>=70?['up','↑ Strong']:v>=40?['mid','→ Average']:['dn','↓ Weak'];}
 
-function render(d,name){
+function render(d, name) {
   showPanel('results');
-  document.getElementById('rName').textContent=name;
-  document.getElementById('rTag').textContent=d.new_product?.tagline||'';
-  const g=document.getElementById('rGrade');g.textContent=d.grade;g.style.color=gc(d.grade);
-  document.getElementById('rVerdict').textContent=d.verdict;
-  document.getElementById('rVSub').textContent=d.verdict_sub;
+  document.getElementById('rName').textContent = name;
+  document.getElementById('rTag').textContent = d.new_product?.tagline || '';
+  const g = document.getElementById('rGrade'); g.textContent = d.grade; g.style.color = gc(d.grade);
+  document.getElementById('rVerdict').textContent = d.verdict;
+  document.getElementById('rVSub').textContent = d.verdict_sub;
 
-  const kpis=[
+  const kpis = [
     {k:'market_fit',l:'Market Fit'},{k:'ux_quality',l:'UX Quality'},
     {k:'retention',l:'Retention'},{k:'growth_ceiling',l:'Growth Ceiling'},
     {k:'monetisation',l:'Monetisation'},{k:'competitive_position',l:'Comp. Position'},
     {k:'team_execution',l:'Team Execution'},{k:'technical_debt',l:'Tech Debt Risk'},
   ];
-  document.getElementById('rKpis').innerHTML=kpis.map(({k,l})=>{
-    const v=d.scores[k]||0;const c=kc(v);const[tc,tl]=trend(v);
-    return`<div class="kpi"><div class="kpi-lbl">${l}</div><div class="kpi-val" style="color:${c}">${v}</div><div class="kpi-bar"><div class="kpi-fill" style="width:${v}%;background:${c}"></div></div><div class="kpi-trend ${tc}">${tl}</div></div>`;
+  document.getElementById('rKpis').innerHTML = kpis.map(({k, l}) => {
+    const v = d.scores[k] || 0; const c = kc(v); const [tc, tl] = trend(v);
+    return `<div class="kpi"><div class="kpi-lbl">${l}</div><div class="kpi-val" style="color:${c}">${v}</div><div class="kpi-bar"><div class="kpi-fill" style="width:${v}%;background:${c}"></div></div><div class="kpi-trend ${tc}">${tl}</div></div>`;
   }).join('');
 
-  document.getElementById('rDiag').textContent=d.diagnosis;
+  document.getElementById('rDiag').textContent = d.diagnosis;
 
-  const sw=d.swot;
-  const sd=[{c:'var(--green)',l:'Strengths',k:'strengths'},{c:'var(--red)',l:'Weaknesses',k:'weaknesses'},{c:'var(--blue)',l:'Opportunities',k:'opportunities'},{c:'var(--amber)',l:'Threats',k:'threats'}];
-  document.getElementById('rSwot').innerHTML=sd.map(s=>`<div class="swot-cell"><div class="swot-lbl"><div class="swot-dot" style="background:${s.c}"></div>${s.l}</div><div class="swot-items">${(sw[s.k]||[]).map(i=>`<div class="swot-item">${i}</div>`).join('')}</div></div>`).join('');
+  const sw = d.swot;
+  const sd = [{c:'var(--green)',l:'Strengths',k:'strengths'},{c:'var(--red)',l:'Weaknesses',k:'weaknesses'},{c:'var(--blue)',l:'Opportunities',k:'opportunities'},{c:'var(--amber)',l:'Threats',k:'threats'}];
+  document.getElementById('rSwot').innerHTML = sd.map(s =>
+    `<div class="swot-cell"><div class="swot-lbl"><div class="swot-dot" style="background:${s.c}"></div>${s.l}</div><div class="swot-items">${(sw[s.k]||[]).map(i=>`<div class="swot-item">${i}</div>`).join('')}</div></div>`
+  ).join('');
 
-  document.getElementById('rIssues').innerHTML=(d.pain_points||[]).map((p,i)=>`<div class="issue" style="animation-delay:${i*.05}s"><div class="issue-num">${String(i+1).padStart(2,'0')}</div><div class="issue-body"><div class="issue-title">${p.title}</div><div class="issue-desc">${p.detail}</div><div class="issue-meta"><span class="sev ${sc(p.severity)}">${p.severity}</span><div class="impact-row"><span class="impact-lbl">Impact</span><div class="impact-bar"><div class="impact-fill" style="width:${p.impact}%;background:${p.severity==='critical'?'var(--red)':p.severity==='high'?'var(--amber)':'var(--a)'}"></div></div></div></div></div></div>`).join('');
+  document.getElementById('rIssues').innerHTML = (d.pain_points || []).map((p, i) =>
+    `<div class="issue" style="animation-delay:${i*.05}s"><div class="issue-num">${String(i+1).padStart(2,'0')}</div><div class="issue-body"><div class="issue-title">${p.title}</div><div class="issue-desc">${p.detail}</div><div class="issue-meta"><span class="sev ${sc(p.severity)}">${p.severity}</span><div class="impact-row"><span class="impact-lbl">Impact</span><div class="impact-bar"><div class="impact-fill" style="width:${p.impact}%;background:${p.severity==='critical'?'var(--red)':p.severity==='high'?'var(--amber)':'var(--a)'}"></div></div></div></div></div></div>`
+  ).join('');
 
-  const ct=d.competitor_table;
-  document.getElementById('rComp').innerHTML=`<thead><tr><th>Product</th>${ct.dimensions.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${ct.rows.map(r=>`<tr><td><span class="c-name ${r.you?'c-you':''}">${r.name}</span></td>${r.scores.map(s=>`<td>${si(s)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  const ct = d.competitor_table;
+  document.getElementById('rComp').innerHTML = `<thead><tr><th>Product</th>${ct.dimensions.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${ct.rows.map(r=>`<tr><td><span class="c-name ${r.you?'c-you':''}">${r.name}</span></td>${r.scores.map(s=>`<td>${si(s)}</td>`).join('')}</tr>`).join('')}</tbody>`;
 
-  document.getElementById('rNpName').textContent=d.new_product.name;
-  document.getElementById('rNpTag').textContent=d.new_product.tagline;
-  document.getElementById('rFeats').innerHTML=d.new_product.features.map((f,i)=>`<div class="np-feat" style="animation-delay:${i*.06}s"><div class="np-idx">${String(i+1).padStart(2,'0')}</div><div style="flex:1"><div class="np-fname">${f.title}</div><div class="np-fdesc">${f.detail}</div></div><div class="np-fval">${f.value_label||''}</div></div>`).join('');
+  document.getElementById('rNpName').textContent = d.new_product.name;
+  document.getElementById('rNpTag').textContent = d.new_product.tagline;
+  document.getElementById('rFeats').innerHTML = d.new_product.features.map((f, i) =>
+    `<div class="np-feat" style="animation-delay:${i*.06}s"><div class="np-idx">${String(i+1).padStart(2,'0')}</div><div style="flex:1"><div class="np-fname">${f.title}</div><div class="np-fdesc">${f.detail}</div></div><div class="np-fval">${f.value_label||''}</div></div>`
+  ).join('');
 
-  document.getElementById('rRoad').innerHTML=d.roadmap.map((p,i)=>`<div class="rp"><div class="rp-left"><div class="rp-dot">${i+1}</div><div class="rp-line"></div></div><div class="rp-r"><div class="rp-period">${p.period}</div><div class="rp-title">${p.title}</div><div class="rp-body">${p.deliverables}</div></div></div>`).join('');
+  document.getElementById('rRoad').innerHTML = d.roadmap.map((p, i) =>
+    `<div class="rp"><div class="rp-left"><div class="rp-dot">${i+1}</div><div class="rp-line"></div></div><div class="rp-r"><div class="rp-period">${p.period}</div><div class="rp-title">${p.title}</div><div class="rp-body">${p.deliverables}</div></div></div>`
+  ).join('');
 
-  document.getElementById('rRisks').innerHTML=`<thead><tr><th>Risk</th><th>Level</th><th>Probability</th><th>Mitigation</th></tr></thead><tbody>${d.risks.map(r=>`<tr><td><strong style="font-size:11px">${r.risk}</strong></td><td><span class="rl ${rl(r.level)}">${r.level}</span></td><td><span class="rl ${rl(r.probability)}">${r.probability}</span></td><td style="color:var(--t3);font-size:10px">${r.mitigation}</td></tr>`).join('')}</tbody>`;
+  document.getElementById('rRisks').innerHTML = `<thead><tr><th>Risk</th><th>Level</th><th>Probability</th><th>Mitigation</th></tr></thead><tbody>${d.risks.map(r=>`<tr><td><strong style="font-size:11px">${r.risk}</strong></td><td><span class="rl ${rl(r.level)}">${r.level}</span></td><td><span class="rl ${rl(r.probability)}">${r.probability}</span></td><td style="color:var(--t3);font-size:10px">${r.mitigation}</td></tr>`).join('')}</tbody>`;
 
-  document.getElementById('rMon').textContent=d.monetisation;
-  document.getElementById('rGtm').textContent=d.gtm;
-  document.getElementById('rRec').textContent=d.recommendation;
+  document.getElementById('rMon').textContent = d.monetisation;
+  document.getElementById('rGtm').textContent = d.gtm;
+  document.getElementById('rRec').textContent = d.recommendation;
 }
 
 // ══ LOADING ══
-const stages=[
-  {t:'Parsing product context',s:'Reading brief & market signals'},
-  {t:'Running SWOT framework',s:'Strengths · Weaknesses · Opportunities · Threats'},
-  {t:'Benchmarking competitors',s:'Cross-referencing 8 dimensions'},
-  {t:'Building issue register',s:'Severity scoring & impact mapping'},
-  {t:'Generating product concept',s:'Evolving beyond current constraints'},
-  {t:'Drafting roadmap & risks',s:'Phased execution planning'},
-  {t:'Compiling report',s:'Finalising strategic recommendations'},
+const stages = [
+  {t:'Parsing product context',    s:'Reading brief & market signals'},
+  {t:'Running SWOT framework',     s:'Strengths · Weaknesses · Opportunities · Threats'},
+  {t:'Benchmarking competitors',   s:'Cross-referencing 8 dimensions'},
+  {t:'Building issue register',    s:'Severity scoring & impact mapping'},
+  {t:'Generating product concept', s:'Evolving beyond current constraints'},
+  {t:'Drafting roadmap & risks',   s:'Phased execution planning'},
+  {t:'Compiling report',           s:'Finalising strategic recommendations'},
 ];
-let loTs=[];
-function showLoad(){
+let loTs = [];
+function showLoad() {
   document.getElementById('loadScreen').classList.add('on');
-  document.querySelectorAll('.ls').forEach(s=>s.classList.remove('on','done'));
-  document.getElementById('lBar').style.width='0%';
-  const delays=[0,900,2000,3200,4500,6000,7400];
-  const pcts=[8,22,38,55,70,85,97];
-  loTs=stages.map((_,i)=>setTimeout(()=>{
-    if(i>0){const p=document.getElementById('ls'+i);p.classList.remove('on');p.classList.add('done');}
-    document.getElementById('ls'+(i+1)).classList.add('on');
-    document.getElementById('lTitle').textContent=stages[i].t;
-    document.getElementById('lSub').textContent=stages[i].s;
-    document.getElementById('lBar').style.width=pcts[i]+'%';
-  },delays[i]));
+  document.querySelectorAll('.ls').forEach(s => s.classList.remove('on', 'done'));
+  document.getElementById('lBar').style.width = '0%';
+  const delays = [0, 900, 2000, 3200, 4500, 6000, 7400];
+  const pcts   = [8, 22, 38, 55, 70, 85, 97];
+  loTs = stages.map((_, i) => setTimeout(() => {
+    if (i > 0) { const p = document.getElementById('ls' + i); p.classList.remove('on'); p.classList.add('done'); }
+    document.getElementById('ls' + (i+1)).classList.add('on');
+    document.getElementById('lTitle').textContent = stages[i].t;
+    document.getElementById('lSub').textContent   = stages[i].s;
+    document.getElementById('lBar').style.width   = pcts[i] + '%';
+  }, delays[i]));
 }
-function hideLoad(){
+function hideLoad() {
   loTs.forEach(clearTimeout);
-  document.getElementById('lBar').style.width='100%';
-  setTimeout(()=>document.getElementById('loadScreen').classList.remove('on'),400);
+  document.getElementById('lBar').style.width = '100%';
+  setTimeout(() => document.getElementById('loadScreen').classList.remove('on'), 400);
 }
 
-function toast(msg,type=''){
-  const t=document.getElementById('toast');
-  t.textContent=msg;t.className='toast '+(type);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('on')));
-  setTimeout(()=>t.classList.remove('on'),4000);
+function toast(msg, type = '') {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = 'toast ' + type;
+  requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('on')));
+  setTimeout(() => t.classList.remove('on'), 4000);
 }
 
 init();
-selPlan(15,699,document.querySelectorAll('.plan')[1]);
 </script>
 </body>
 </html>
